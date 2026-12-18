@@ -1,0 +1,72 @@
+{
+  "_note": "Hand-written news timeline. Every row needs a source. label: \"accepted\" = the open database (teorth/erdosproblems) lists the result as solved or Lean-checked; \"claimed\" = said or announced, not (yet) a result in the database. problems: Erdős problem numbers whose live database status is shown next to the row.",
+  "rows": [
+    {
+      "date": "2026-12-15",
+      "label": "claimed",
+      "title": "Anthropic’s Jack Clark: the singularity “basically started this summer”",
+      "text": "Speaking at a company event in London, he pointed to AI-driven breakthroughs in maths. Other experts pushed back on the claim.",
+      "source": { "name": "LBC / BBC", "url": "https://www.lbc.co.uk/article/humans-can-no-longer-keep-up-with-ai-says-anthropic-5HjdpYg_2/" }
+    },
+    {
+      "date": "2026-12-14",
+      "label": "claimed",
+      "title": "Elon Musk: “We are in the Singularity”",
+      "text": "Posted while quoting a chart of AI’s progress on major maths problems, shared by Peter Diamandis. The chart counted famous open problems in general, not only the Erdős list.",
+      "source": { "name": "@elonmusk on X", "url": "https://x.com/elonmusk/status/2132360079894528453" }
+    },
+    {
+      "date": "2026-12-12",
+      "label": "claimed",
+      "title": "OpenAI posts 12 AI-written manuscripts with claimed proofs",
+      "text": "The batch includes claimed proofs of the abc conjecture and a strong form of Vojta’s conjecture. Mathematicians are still checking them.",
+      "source": { "name": "Crypto Briefing", "url": "https://cryptobriefing.com/openai-claimed-proof-vojtas-conjecture/" }
+    },
+    {
+      "date": "2026-12-05",
+      "label": "accepted",
+      "title": "Erdős #1173: a Lean proof written by an AI agent is registered",
+      "text": "A 1974 question of Erdős and Hajnal, answered under GCH. The database accepted the computer-checked proof; no human review yet.",
+      "problems": ["1173"],
+      "source": { "name": "FourWeekMBA", "url": "https://fourweekmba.com/ai-agent-wrote-the-lean-proof-of-a-52-year-old-erdos-problem/" }
+    },
+    {
+      "date": "2026-05-20",
+      "label": "accepted",
+      "title": "An OpenAI model disproves Erdős’s 1946 unit distance conjecture",
+      "text": "One of Erdős’s favourite problems. The proof was checked by outside mathematicians and is now in the database with a Lean proof.",
+      "problems": ["90"],
+      "source": { "name": "OpenAI", "url": "https://openai.com/index/model-disproves-discrete-geometry-conjecture/" }
+    },
+    {
+      "date": "2026-04",
+      "label": "accepted",
+      "title": "Erdős #1196 falls to a single prompt to GPT-5.4 Pro",
+      "text": "An amateur fed the problem to the model and got a proof that mathematicians accepted.",
+      "problems": ["1196"],
+      "source": { "name": "heise online", "url": "https://heise.de/-11276442" }
+    },
+    {
+      "date": "2026-01",
+      "label": "accepted",
+      "title": "Google’s Gemini screens 700 open Erdős problems",
+      "text": "In a case study, two problems were solved autonomously by the AI (#652 and #1051); other results turned out to be in old papers.",
+      "problems": ["652", "1051"],
+      "source": { "name": "arXiv 2601.22401", "url": "https://arxiv.org/abs/2601.22401" }
+    },
+    {
+      "date": "2026-01-14",
+      "label": "accepted",
+      "title": "15 problems move from open to solved since Christmas, 11 crediting AI",
+      "text": "Counted on erdosproblems.com. Terence Tao tracks AI contributions on a community wiki.",
+      "source": { "name": "TechCrunch", "url": "https://techcrunch.com/2026/01/14/ai-models-are-starting-to-crack-high-level-math-problems/" }
+    },
+    {
+      "date": "2025-10",
+      "label": "claimed",
+      "title": "OpenAI: GPT-5 “found solutions” to 10 open Erdős problems",
+      "text": "Walked back. Thomas Bloom, who runs erdosproblems.com, called it a dramatic misrepresentation: the model had found existing papers, not new proofs.",
+      "source": { "name": "TechCrunch", "url": "https://techcrunch.com/2025/10/19/openais-embarrassing-math/" }
+    }
+  ]
+}

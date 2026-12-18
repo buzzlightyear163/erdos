@@ -1,0 +1,4 @@
+_gfx/
+node_modules/
+data/stats.local.json
+.vercel

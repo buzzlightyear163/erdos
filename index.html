@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ERDOS — AI just solved another one.</title>
+  <meta name="description" content="A live count of how many of the 1,221 Erdős problems are solved, and how many have a proof checked by computer in Lean. Read straight from the open database at teorth/erdosproblems.">
+  <meta name="theme-color" content="#101010">
+  <meta property="og:title" content="ERDOS — AI just solved another one.">
+  <meta property="og:description" content="A live count of the Erdős problems falling, and of every proof a computer has checked.">
+  <meta property="og:image" content="/assets/img/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/cmu-serif-bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/cmu-serif-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/cmu-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/qed.css">
+</head>
+<body class="look-b">
+  <header class="bar">
+    <span class="live"><i></i>LIVE</span>
+    <div class="ticker" id="ticker" aria-label="Latest proofs checked by computer"></div>
+    <nav class="bar__nav">
+      <a href="#timeline">Timeline</a>
+      <a href="#buybacks">Buybacks</a>
+      <a href="#counts">What we count</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <section class="first">
+      <div class="hero">
+        <div class="hero__title">
+          <p class="kicker mono">erdos:live &nbsp;[math.CO] &nbsp;<span id="version">v—</span></p>
+          <h1 class="title">ERDOS</h1>
+          <p class="subtitle">AI just solved <span class="red">another one.</span></p>
+          <p class="lede">A live count of the problems Paul Erdős left behind, and of every proof a computer has checked. Read straight from the open database.</p>
+          <div class="ca" id="ca" hidden>
+            <button class="ca__btn mono" id="caBtn" type="button" aria-label="Copy contract address"><span class="ca__k">CA</span><span id="caText">—</span><span class="ca__copy" id="caCopy">copy</span></button>
+            <a class="ca__buy" id="caBuy" href="#" rel="noopener">Buy on pump.fun</a>
+          </div>
+        </div>
+
+        <div class="qedbox">
+          <p class="qedbox__label">Erdős problems solved</p>
+          <div class="big">
+            <span class="big__n" id="solved">—</span><span class="big__of">/&thinsp;<span id="total">—</span></span>
+          </div>
+          <div class="meter" id="meter" role="img" aria-label="">
+            <div class="meter__bar"><span class="meter__pre" id="meterPre"></span><span class="meter__ai" id="meterAi"></span></div>
+            <div class="meter__mark" id="meterMark"><span class="meter__marklabel" id="meterMarkLabel">—</span></div>
+            <div class="meter__ticks" id="meterTicks"></div>
+          </div>
+          <p class="qedbox__since"><span class="mono red" id="since">—</span></p>
+        </div>
+      </div>
+
+      <div class="result">
+        <div class="count">
+          <h2 class="subsec"><span class="sec__n">1.1</span>Proofs checked by computer</h2>
+          <div class="checked__row">
+            <span class="checked__n" id="lean">—<svg class="pen pen--circle" id="penCircle" aria-hidden="true"></svg></span>
+            <div class="checked__meta">
+              <p><span class="mono red" id="leanWeek">—</span> this week</p>
+              <p><span class="mono" id="leanMonth">—</span> in 30 days</p>
+              <p class="muted">from <span class="mono" id="leanEra">—</span> in Sep 2025</p>
+            </div>
+          </div>
+          <p class="laststep">Last one in: <span class="mono" id="lastStep">—</span></p>
+        </div>
+
+        <figure class="fig" id="fig1">
+          <div class="fig__plot" id="plot" data-aspect="0.36"></div>
+          <figcaption><b>Figure 1:</b> Solved (black) and checked by computer in Lean (red). Data: teorth/erdosproblems.</figcaption>
+        </figure>
+      </div>
+
+      <div class="theorem" id="theorem">
+        <div class="theorem__body">
+          <p class="theorem__head"><b>Theorem 1</b> <span id="thmTitle">(latest proof checked by computer)</span>.</p>
+          <p class="theorem__stmt" id="thmStmt">—</p>
+          <p class="theorem__proof"><i>Proof.</i> <span id="thmProof">—</span></p>
+        </div>
+        <dl class="theorem__meta" id="thmMeta"></dl>
+      </div>
+    </section>
+
+    <section class="block" id="log">
+      <h2 class="sec"><span class="sec__n">1.2</span>Every step of the counter</h2>
+      <p class="block__lede">Each time the open database accepts new computer-checked solutions, the counter moves. These are the latest steps, straight from its history file.</p>
+      <div class="tablewrap">
+        <table class="booktabs">
+          <thead><tr><th>When<span class="long"> (UTC)</span></th><th class="num">From</th><th class="num">To</th><th class="num">Step</th><th>Commit</th></tr></thead>
+          <tbody id="logRows"><tr><td colspan="5" class="muted">Loading…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="block" id="timeline">
+      <h2 class="sec"><span class="sec__n">2</span>Timeline</h2>
+      <p class="block__lede">The news around the counter. Every line has a source. <span class="tag tag--accepted">Accepted</span> means the open database lists the result. <span class="tag tag--claimed">Claimed</span> means it was said or announced, and is not a result in the database.</p>
+      <ol class="tl" id="tl"></ol>
+    </section>
+
+    <section class="block" id="buybacks">
+      <h2 class="sec"><span class="sec__n">3</span>Buybacks</h2>
+      <div class="rule">
+        <p><b>Rule.</b> <i>Every day the counter goes up, the dev buys back $ERDOS with that day’s creator fees.</i></p>
+        <p class="rule__note">You do not have to take our word for it. This page reads every buy the treasury wallet makes on Solana and lists it below, with the transaction.</p>
+      </div>
+      <div class="bbtotals" id="bbTotals"></div>
+      <div class="tablewrap">
+        <table class="booktabs">
+          <thead><tr><th>Date<span class="long"> (UTC)</span></th><th class="num">SOL<span class="long"> spent</span></th><th class="num">$ERDOS<span class="long"> bought</span></th><th class="num">Counter<span class="long"> that day</span></th><th><span class="long">Transaction</span><span class="short">Tx</span></th></tr></thead>
+          <tbody id="bbRows"><tr><td colspan="5" class="muted">Loading…</td></tr></tbody>
+        </table>
+      </div>
+      <p class="bbwallet muted" id="bbWallet"></p>
+    </section>
+
+    <section class="block" id="counts">
+      <h2 class="sec"><span class="sec__n">4</span>What we count</h2>
+      <div class="defs">
+        <p><b>Definition 1</b> (solved). <i>A problem counts as solved when the open database marks it proved, disproved or otherwise solved.</i> This is the column <span class="mono">total_solved</span> in its history file. It includes solutions by people, by AI and by both, and problems later found to be answered in old papers.</p>
+        <p><b>Definition 2</b> (checked by computer). <i>A problem counts as checked by computer when the database has accepted a solution written in Lean, a proof language that a computer checks line by line.</i> This is the column <span class="mono">lean_solved</span>. The database only accepts Lean proofs linked by Google DeepMind’s formal-conjectures project or registered on Palomar. Some are listed as “open (Lean)”: a computer has checked the proof, but no person has signed off on it yet.</p>
+        <p><b>Remark 1.</b> The database does not record whether AI wrote a proof, so neither number is an AI count. What AI did comes from the news, which is why every line of the timeline has a source.</p>
+        <p><b>Remark 2.</b> The red mark at <span id="eraSolved">—</span> is the first full snapshot of the database, on 30 September 2025. The list itself grew from <span id="eraTotal">—</span> to <span id="nowTotal">—</span> problems since then, and some of the added problems were already solved.</p>
+        <p><b>Remark 3.</b> erdosproblems.com stopped showing a solved count in October 2026, so that the problems read as questions rather than a scoreboard. The numbers are still published in the open database at <a href="https://github.com/teorth/erdosproblems" rel="noopener">github.com/teorth/erdosproblems</a>, and that is where this page reads them, about every ten minutes.</p>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <div class="foot__row">
+        <span class="foot__mark"><span class="qed"></span>ERDOS</span>
+        <nav class="foot__links" id="footLinks">
+          <a href="https://github.com/teorth/erdosproblems" rel="noopener">Data</a>
+          <a href="https://www.erdosproblems.com" rel="noopener">erdosproblems.com</a>
+        </nav>
+      </div>
+      <p class="foot__fine">$ERDOS is a memecoin, not an investment product. This page is not made by or affiliated with erdosproblems.com, Thomas Bloom, Terence Tao, the teorth/erdosproblems maintainers or the formal-conjectures team; it only reads their open data. Last database snapshot: <span class="mono" id="snap">—</span>.</p>
+    </footer>
+  </main>
+
+  <script src="/assets/js/app.js" type="module"></script>
+</body>
+</html>
