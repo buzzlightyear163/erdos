@@ -9,11 +9,13 @@ const longDate = (d) => `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTC
 const shortDate = (iso) => { const d = new Date(`${iso.slice(0, 10)}T12:00:00Z`); return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()].slice(0, 3)} ${d.getUTCFullYear()}`; };
 const SVGNS = 'http://www.w3.org/2000/svg';
 
+// Where the data comes from. Empty = this site's own /api. The looks showroom demo sets window.ERDOS_API.
+const API = (window.ERDOS_API || '').replace(/\/$/, '');
 let STATS = null;
 let lastLean = null;
 
 async function load() {
-  const res = await fetch('/api/stats', { cache: 'no-store' });
+  const res = await fetch(`${API}/api/stats`, { cache: 'no-store' });
   if (!res.ok) throw new Error(`stats ${res.status}`);
   return res.json();
 }
@@ -76,7 +78,7 @@ function fmtTlDate(d) {
 async function renderTimeline(s) {
   if (!has('tl')) return;
   let data;
-  try { data = await (await fetch('/data/timeline.json', { cache: 'no-store' })).json(); } catch { return; }
+  try { data = await (await fetch('data/timeline.json', { cache: 'no-store' })).json(); } catch { return; }
   const stamp = (l) => `<span class="tag tag--${l === 'accepted' ? 'accepted' : 'claimed'}">${l === 'accepted' ? 'Accepted' : 'Claimed'}</span>`;
   $('tl').innerHTML = data.rows.map((r) => {
     const probs = (r.problems || []).map((n) => {
@@ -93,7 +95,7 @@ async function renderTimeline(s) {
 async function renderBuybacks(s) {
   if (!has('bbRows')) return;
   let b;
-  try { b = await (await fetch('/api/buybacks', { cache: 'no-store' })).json(); } catch { b = { error: true, buys: [] }; }
+  try { b = await (await fetch(`${API}/api/buybacks`, { cache: 'no-store' })).json(); } catch { b = { error: true, buys: [] }; }
   if (!b.configured) {
     $('bbRows').innerHTML = '<tr><td colspan="5" class="empty">No buybacks yet. Once the treasury wallet is live, every buy it makes shows up here by itself, read from Solana.</td></tr>';
     return;

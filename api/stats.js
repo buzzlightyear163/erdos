@@ -31,6 +31,7 @@ function statuses(yamlText) {
 }
 
 export default async function handler(req, res) {
+  res.setHeader('access-control-allow-origin', '*'); // public, read-only data
   try {
     if (!MEMO.body || Date.now() - MEMO.at > TTL) {
       const [csvText, yamlText, commit] = await Promise.all([

@@ -56,6 +56,7 @@ async function scan() {
 }
 
 export default async function handler(req, res) {
+  res.setHeader('access-control-allow-origin', '*'); // public, read-only data
   res.setHeader('content-type', 'application/json; charset=utf-8');
   if (!TREASURY || !MINT) {
     res.setHeader('cache-control', 'public, s-maxage=300');
