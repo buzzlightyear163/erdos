@@ -1,7 +1,8 @@
 // GET /api/buybacks — every buy of $ERDOS made by the treasury wallet, read straight from Solana.
 // A buyback is a transaction where the treasury's $ERDOS balance goes up and its SOL goes down.
-// Settings (Vercel environment variables): TREASURY_WALLET, TOKEN_MINT, optional SOLANA_RPC_URL and LAUNCH_DATE.
-const RPC = process.env.SOLANA_RPC_URL || 'https://api.mainnet-beta.solana.com';
+// Settings (Vercel environment variables): TREASURY_WALLET, TOKEN_MINT, optional SOLANA_RPC_URL (e.g. a Helius URL) and LAUNCH_DATE.
+// Without SOLANA_RPC_URL it uses the free PublicNode RPC (Solana's own public RPC refuses these requests).
+const RPC = process.env.SOLANA_RPC_URL || 'https://solana-rpc.publicnode.com';
 const TREASURY = process.env.TREASURY_WALLET || '';
 const MINT = process.env.TOKEN_MINT || '';
 const MEMO = { at: 0, body: null };
@@ -48,7 +49,7 @@ async function scan() {
     const chunk = ok.slice(i, i + 8);
     const txs = await Promise.all(chunk.map((s) => rpc('getTransaction', [s.signature, { encoding: 'jsonParsed', maxSupportedTransactionVersion: 0 }]).catch(() => null)));
     txs.forEach((tx, k) => { const b = readBuy(tx, chunk[k].signature); if (b) buys.push(b); });
-    if (RPC.includes('mainnet-beta')) await sleep(250);
+    if (!process.env.SOLANA_RPC_URL) await sleep(200);
   }
   buys.sort((a, b) => String(b.time).localeCompare(String(a.time)));
   return buys;
