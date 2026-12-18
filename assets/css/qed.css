@@ -21,21 +21,22 @@
 @keyframes run { to { transform: translateX(-50%); } }
 
 .look-b .hero {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: 44px; align-items: stretch;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, min(520px, 50%)); gap: clamp(24px, 3.5vw, 44px); align-items: stretch;
   padding-top: 22px;
 }
-.hero__title { display: flex; flex-direction: column; justify-content: center; }
+.hero__title { display: flex; flex-direction: column; justify-content: center; container-type: inline-size; min-width: 0; }
 .kicker { margin: 0 0 6px; font-size: 13px; letter-spacing: 0.06em; color: var(--ink-3); }
-.look-b .title { font-weight: 700; font-size: 126px; line-height: 0.86; letter-spacing: -0.005em; text-align: left; }
-.look-b .subtitle { font-size: 34px; margin: 10px 0 0; text-align: left; }
+.look-b .title { font-weight: 700; font-size: min(126px, 25cqw); line-height: 0.86; letter-spacing: -0.005em; text-align: left; }
+.look-b .subtitle { font-size: clamp(26px, 7.4cqw, 34px); margin: 10px 0 0; text-align: left; }
 .lede { margin: 14px 0 0; font-size: 17px; max-width: 30em; color: var(--ink-2); }
 
 /* the black QED box */
 .qedbox { background: var(--ink); color: #fff; padding: 22px 28px 18px; position: relative; }
 .qedbox__label { margin: 0; font-style: italic; font-size: 19px; color: #d8d8d8; }
 .look-b .qedbox .big { margin-top: 4px; }
-.look-b .qedbox .big__n { font-weight: 700; font-size: 128px; color: #fff; letter-spacing: -0.01em; }
-.look-b .qedbox .big__of { font-size: 46px; color: #bdbdbd; }
+.qedbox { container-type: inline-size; }
+.look-b .qedbox .big__n { font-weight: 700; font-size: min(128px, 27cqw); color: #fff; letter-spacing: -0.01em; }
+.look-b .qedbox .big__of { font-size: min(46px, 9.5cqw); color: #bdbdbd; }
 .look-b .qedbox .meter { margin: 34px 0 4px; }
 .look-b .qedbox .meter__bar { height: 18px; border: 1.5px solid #fff; }
 .look-b .qedbox .meter__pre { background: #fff; }
@@ -177,3 +178,4 @@
   .booktabs td.num, .booktabs td .mono, .booktabs a { font-size: 12.5px; }
 }
 @media (min-width: 901px) { .tl__date .tag { display: none; } }
+.look-b .fig figcaption { text-align: left; }
